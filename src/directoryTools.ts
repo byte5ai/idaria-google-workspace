@@ -10,7 +10,7 @@
  * All reads go through the short-TTL cache keyed by the impersonated subject.
  */
 
-import type { NativeToolHandler, NativeToolSpec } from '@omadia/plugin-api';
+import type { NativeToolHandler, NativeToolSpec } from '@idaria/plugin-api';
 
 import { formatToolError, GoogleInputError } from './errors.js';
 import { resolveSubject, type ToolDeps } from './toolDeps.js';

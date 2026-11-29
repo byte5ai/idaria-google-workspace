@@ -1,9 +1,9 @@
 schema_version: "1"
 
 # ===========================================================================
-# @omadia/integration-google-workspace — Google Workspace
+# @idaria/integration-google-workspace — Google Workspace
 # ---------------------------------------------------------------------------
-# Conforms to the omadia plugin manifest v1 schema.
+# Conforms to the idaria plugin manifest v1 schema.
 # A kind:integration plugin. It publishes a shared Google Workspace client
 # ('googleworkspace.client') + a short-TTL read cache ('googleworkspace.cache')
 # via the service registry, and contributes read-only tools across Calendar,
@@ -13,23 +13,23 @@ schema_version: "1"
 # ===========================================================================
 
 identity:
-  id: "@omadia/integration-google-workspace"   # === package.json "name"
+  id: "@idaria/integration-google-workspace"   # === package.json "name"
   kind: "integration"
   domain: "googleworkspace"
   name: "Google Workspace"
-  version: "0.5.0"                              # === package.json "version"
+  version: "0.6.0"                              # === package.json "version"
   # OM-28/OM-06 (#602 P4) — benefit-first, localized. The service-contract
   # detail the old one-paragraph description led with now lives in the store
   # detail page's collapsed "For developers" section and the setup guide.
   description:
-    en: "Connects omadia to your company's Google Workspace: the assistant reads calendars, mail, files and the directory — and, if you allow it, creates events and sends mail. Runs on a technical service account your IT sets up once; no personal login involved."
-    de: "Verbindet omadia mit dem Google Workspace deines Unternehmens: Der Assistent liest Kalender, Mails, Dateien und das Verzeichnis — und legt auf Wunsch Termine an oder versendet Mails. Läuft über ein technisches Dienstkonto, das die IT einmalig einrichtet; keine persönliche Anmeldung nötig."
+    en: "Connects idaria to your company's Google Workspace: the assistant reads calendars, mail, files and the directory — and, if you allow it, creates events and sends mail. Runs on a technical service account your IT sets up once; no personal login involved."
+    de: "Verbindet idaria mit dem Google Workspace deines Unternehmens: Der Assistent liest Kalender, Mails, Dateien und das Verzeichnis — und legt auf Wunsch Termine an oder versendet Mails. Läuft über ein technisches Dienstkonto, das die IT einmalig einrichtet; keine persönliche Anmeldung nötig."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
-      url: "https://omadia.ai"
+      email: "info@idaria.ai"
+      url: "https://idaria.ai"
   license: "MIT"
-  homepage: "https://github.com/byte5ai/omadia-google-workspace"
+  homepage: "https://github.com/byte5ai/idaria-google-workspace"
   icon: "./assets/icon.svg"
   categories:
     - "integration"
@@ -68,7 +68,7 @@ lifecycle:
 service_types:
   - service: "googleworkspace.client"
     type:
-      from: "@omadia/integration-google-workspace"
+      from: "@idaria/integration-google-workspace"
       name: "GoogleWorkspaceClient"
 
 # ---------------------------------------------------------------------------
@@ -94,7 +94,7 @@ setup:
          **Google Docs API**, **Google Sheets API**, **Admin SDK API**,
          **People API** (enable only the ones you'll use).
       2. **IAM & Admin → Service Accounts → Create service account**. Name it
-         (e.g. "omadia") → **Done**.
+         (e.g. "idaria") → **Done**.
       3. Open the service account → **Keys → Add key → Create new key → JSON**.
          A `.json` file downloads. From it you need two values:
          `client_email` → field **Service-account email**, and `private_key`
@@ -180,7 +180,7 @@ setup:
          **Google Docs API**, **Google Sheets API**, **Admin SDK API**,
          **People API** (nur die benötigten).
       2. **IAM & Verwaltung → Dienstkonten → Dienstkonto erstellen**. Benennen
-         (z.B. „omadia") → **Fertig**.
+         (z.B. „idaria") → **Fertig**.
       3. Dienstkonto öffnen → **Schlüssel → Schlüssel hinzufügen → Neuen
          Schlüssel erstellen → JSON**. Eine `.json`-Datei wird geladen. Daraus
          brauchst du zwei Werte: `client_email` → Feld **Dienstkonto-E-Mail**
@@ -286,8 +286,8 @@ setup:
         en: "Service-account email"
         de: "Dienstkonto-E-Mail"
       help:
-        en: "The service account's email (client_email in the JSON key), e.g. omadia@my-project.iam.gserviceaccount.com. This is NOT your own Google address — a service account is a technical identity you create in Google Cloud."
-        de: "Die E-Mail-Adresse des Dienstkontos (client_email in der JSON-Schlüsseldatei), z. B. omadia@mein-projekt.iam.gserviceaccount.com. Das ist NICHT deine eigene Google-Adresse — ein Dienstkonto ist eine technische Identität aus der Google Cloud Console."
+        en: "The service account's email (client_email in the JSON key), e.g. idaria@my-project.iam.gserviceaccount.com. This is NOT your own Google address — a service account is a technical identity you create in Google Cloud."
+        de: "Die E-Mail-Adresse des Dienstkontos (client_email in der JSON-Schlüsseldatei), z. B. idaria@mein-projekt.iam.gserviceaccount.com. Das ist NICHT deine eigene Google-Adresse — ein Dienstkonto ist eine technische Identität aus der Google Cloud Console."
       placeholder: "name@project-id.iam.gserviceaccount.com"
       required: true
       pattern: '^[^@\s]+@[^@\s]+\.iam\.gserviceaccount\.com$'

@@ -4,7 +4,7 @@
  *
  * Node's built-in test runner (`node:test`) + assert drive the tests; esbuild
  * (already a dev dependency for the bundle) transpiles each `tests/*.test.ts`
- * into `.test-build/` first, with `@omadia/plugin-api` kept external (tests
+ * into `.test-build/` first, with `@idaria/plugin-api` kept external (tests
  * only import types from it, which are erased). Then `node --test` runs them.
  */
 
@@ -41,7 +41,7 @@ await build({
   target: 'node20',
   sourcemap: 'inline',
   logLevel: 'error',
-  external: ['@omadia/plugin-api'],
+  external: ['@idaria/plugin-api'],
 });
 
 const built = readdirSync(outDir)

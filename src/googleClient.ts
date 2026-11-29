@@ -472,7 +472,7 @@ export class GoogleWorkspaceClient {
     }
 
     // Multipart media upload: metadata part + media part.
-    const boundary = `omadia-gw-${Math.random().toString(36).slice(2)}`;
+    const boundary = `idaria-gw-${Math.random().toString(36).slice(2)}`;
     const rawBody = [
       `--${boundary}`,
       'Content-Type: application/json; charset=UTF-8',

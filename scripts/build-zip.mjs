@@ -7,7 +7,7 @@
  * service-account JWT with the built-in `node:crypto`. We esbuild-bundle
  * `src/plugin.ts` → `dist/plugin.js` (ESM, single file) so the uploaded ZIP
  * carries one self-contained entry with no relative `./*.js` import resolution
- * to worry about. The only `external` is the host-provided `@omadia/plugin-api`
+ * to worry about. The only `external` is the host-provided `@idaria/plugin-api`
  * peer.
  *
  * Steps:
@@ -16,8 +16,8 @@
  *   3) copy runtime artefacts into out/<id>-<version>-package/
  *   4) zip into out/<id>-<version>.zip
  *
- * Run `npm run typecheck` separately for the tsc gate (needs the @omadia type
- * sources from the adjacent omadia checkout — see README).
+ * Run `npm run typecheck` separately for the tsc gate (needs the @idaria type
+ * sources from the adjacent idaria checkout — see README).
  */
 
 import { spawnSync } from 'node:child_process';
@@ -53,7 +53,7 @@ await build({
   logLevel: 'info',
   external: [
     // Host-provided peer — must NOT be inlined (resolves from host node_modules).
-    '@omadia/plugin-api',
+    '@idaria/plugin-api',
   ],
 });
 

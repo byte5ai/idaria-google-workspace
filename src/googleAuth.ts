@@ -30,7 +30,7 @@ interface TokenResponse {
 }
 
 export interface GoogleServiceAccountAuthOptions {
-  /** Service-account email, e.g. `omadia@project.iam.gserviceaccount.com`. */
+  /** Service-account email, e.g. `idaria@project.iam.gserviceaccount.com`. */
   readonly clientEmail: string;
   /**
    * Service-account PEM private key. Accepts the value with literal `\n`
