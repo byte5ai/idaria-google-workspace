@@ -1,5 +1,5 @@
 /**
- * @omadia/integration-google-workspace — public surface.
+ * @idaria/integration-google-workspace — public surface.
  *
  * Ships both the plugin-form `activate()` entry point AND the library exports
  * (client, cache, auth, types) so the host can load the plugin and the

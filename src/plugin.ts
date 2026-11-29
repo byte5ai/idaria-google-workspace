@@ -1,5 +1,5 @@
 /**
- * @omadia/integration-google-workspace — plugin entry point.
+ * @idaria/integration-google-workspace — plugin entry point.
  *
  * `kind: integration`. On activate() it:
  *   1. reads the service-account credentials (config + vault secret),
@@ -22,7 +22,7 @@
  * `getToken(subject, scopes)` shape.
  */
 
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 import { GoogleServiceAccountAuth } from './googleAuth.js';
 import { GoogleWorkspaceClient } from './googleClient.js';
@@ -122,7 +122,7 @@ export async function activate(ctx: PluginContext): Promise<GoogleWorkspacePlugi
   // ctx.http is undefined and we cannot reach Google's token/API hosts at all.
   if (!ctx.http) {
     throw new Error(
-      '@omadia/integration-google-workspace: ctx.http is unavailable — the manifest must declare permissions.network.outbound (oauth2.googleapis.com + the API hosts)',
+      '@idaria/integration-google-workspace: ctx.http is unavailable — the manifest must declare permissions.network.outbound (oauth2.googleapis.com + the API hosts)',
     );
   }
   const httpFetch = ctx.http.fetch.bind(ctx.http) as typeof fetch;

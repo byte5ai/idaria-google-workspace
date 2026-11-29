@@ -1,10 +1,10 @@
 <div align="center">
 
-# @omadia/integration-google-workspace
+# @idaria/integration-google-workspace
 
-### Google Workspace for your omadia agents: Calendar, Gmail, Drive and the directory. Allow-listed, cached, read-mostly.
+### Google Workspace for your idaria agents: Calendar, Gmail, Drive and the directory. Allow-listed, cached, read-mostly.
 
-A **Google Workspace** integration for [omadia](https://github.com/byte5ai/omadia).
+A **Google Workspace** integration for [idaria](https://github.com/byte5ai/idaria).
 It publishes a shared, allow-listed Workspace client to the service registry and
 contributes tools so agents can answer questions about (and act on) calendars,
 mail, files and people across your domain.
@@ -13,7 +13,7 @@ mail, files and people across your domain.
 [![TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Read-mostly](https://img.shields.io/badge/writes-opt--in%20only-brightgreen.svg)](#enabling-writes)
 
-[**omadia**](https://github.com/byte5ai/omadia) · [**Website**](https://omadia.ai) · [**Setup**](#setup-one-time) · [**Tools**](#the-tools) · [**Build**](#build--install)
+[**idaria**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**Setup**](#setup-one-time) · [**Tools**](#the-tools) · [**Build**](#build--install)
 
 </div>
 
@@ -116,20 +116,20 @@ This plugin has no non-host runtime dependencies. It reaches Google only through
 
 ```bash
 npm install              # dev tooling only (tsc, esbuild, @types/node)
-npm run typecheck        # tsc --noEmit (uses the @omadia type sources from an adjacent omadia checkout)
+npm run typecheck        # tsc --noEmit (uses the @idaria type sources from an adjacent idaria checkout)
 npm test                 # node --test over esbuild-transpiled tests/*.test.ts
 npm run build            # esbuild bundle to dist/index.js, tsc declaration emit, then a ZIP in out/
 ```
 
-`npm run typecheck` resolves `@omadia/plugin-api` from
+`npm run typecheck` resolves `@idaria/plugin-api` from
 `../odoo-bot/middleware/packages/plugin-api/dist` (see `tsconfig.json`), so build
-that package once in the omadia checkout first.
+that package once in the idaria checkout first.
 
-Install the built ZIP into omadia (admin → install plugin, or via the registry).
+Install the built ZIP into idaria (admin → install plugin, or via the registry).
 To publish it to a Hub registry:
 
 ```bash
-HUB_PUBLISH_TOKEN=… npm run publish:hub out/omadia-integration-google-workspace-0.1.0.zip
+HUB_PUBLISH_TOKEN=… npm run publish:hub out/idaria-integration-google-workspace-0.1.0.zip
 ```
 
 ## Roadmap
