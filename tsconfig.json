@@ -14,11 +14,7 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "declaration": true,
-    "sourceMap": false,
-    "baseUrl": ".",
-    "paths": {
-      "@idaria/plugin-api": ["../odoo-bot/middleware/packages/plugin-api/dist/index.d.ts"]
-    }
+    "sourceMap": false
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "out", "assets", "scripts"]

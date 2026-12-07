@@ -115,15 +115,21 @@ This plugin has no non-host runtime dependencies. It reaches Google only through
 `ctx.http` and signs its JWT with `node:crypto`.
 
 ```bash
-npm install              # dev tooling only (tsc, esbuild, @types/node)
-npm run typecheck        # tsc --noEmit (uses the @idaria type sources from an adjacent idaria checkout)
+npm ci                   # dev tooling and the pinned SDK
+npm run typecheck        # tsc --noEmit
 npm test                 # node --test over esbuild-transpiled tests/*.test.ts
 npm run build            # esbuild bundle to dist/index.js, tsc declaration emit, then a ZIP in out/
 ```
 
-`npm run typecheck` resolves `@idaria/plugin-api` from
-`../odoo-bot/middleware/packages/plugin-api/dist` (see `tsconfig.json`), so build
-that package once in the idaria checkout first.
+`@idaria/plugin-api` comes from npm, pinned to an exact version in
+`devDependencies`; `npm ci` is the whole setup, no core checkout is needed. That
+version equals the lower bound of `compat.core` in `manifest.yaml` (ADR 0405 in
+byte5ai/idaria): the packaging script fails if they differ, so raise both
+together. The host provides the package at runtime (a peer, `external` in the
+bundle).
+
+A version built this way installs only on idaria v0.273 or later
+(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
 
 Install the built ZIP into idaria (admin → install plugin, or via the registry).
 To publish it to a Hub registry:
