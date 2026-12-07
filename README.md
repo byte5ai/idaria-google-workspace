@@ -128,7 +128,7 @@ byte5ai/idaria): the packaging script fails if they differ, so raise both
 together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
-A version built this way installs only on idaria v0.273 or later
+A version built this way installs only on idaria v0.271.1 or later
 (`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
 
 Install the built ZIP into idaria (admin → install plugin, or via the registry).

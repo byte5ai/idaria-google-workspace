@@ -16,8 +16,8 @@
  *   3) copy runtime artefacts into out/<id>-<version>-package/
  *   4) zip into out/<id>-<version>.zip
  *
- * Run `npm run typecheck` separately for the tsc gate (needs the @idaria type
- * sources from the adjacent idaria checkout — see README).
+ * Run `npm run typecheck` separately for the tsc gate (types come from the
+ * @idaria/plugin-api devDependency).
  */
 
 import { spawnSync } from 'node:child_process';
