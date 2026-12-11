@@ -66,7 +66,7 @@ lifecycle:
 
 # Builder service-type auto-discovery — registers `googleworkspace.client` into
 # the agent-builder's serviceTypeRegistry on activation so a builder-generated
-# agent can `external_reads` against the client without a middleware restart.
+# agent can `external_reads` against the client without a kernel restart.
 service_types:
   - service: "googleworkspace.client"
     type:
@@ -74,7 +74,7 @@ service_types:
       name: "GoogleWorkspaceClient"
 
 # ---------------------------------------------------------------------------
-# Setup. The service-account private key IS a credential → vault (type: secret,
+# Setup. The service-account private key IS a secret → vault (type: secret,
 # read via ctx.secrets). The client email + subjects are plain config
 # (ctx.config.get).
 # ---------------------------------------------------------------------------
@@ -259,7 +259,7 @@ setup:
     # an email input is the visual pattern of a login. Nothing objected; the UI
     # confirmed "gespeichert". The `pattern` checks here are what make that
     # mistake impossible to save silently, and `pattern_hint` is what tells the
-    # operator what the field actually wants. Never remove them without a
+    # administrator what the field actually wants. Never remove them without a
     # replacement.
     # #603 (OM-17) — the upload path. One file picker instead of transcribing
     # two values out of a JSON file into a login-shaped form. The platform
@@ -402,7 +402,7 @@ setup:
   self_test: false
 
 # ---------------------------------------------------------------------------
-# Playbook — guidance the orchestrator weaves in when this integration is live.
+# Playbook — guidance the agent weaves in when this integration is live.
 # ---------------------------------------------------------------------------
 playbook:
   when_to_use: |
@@ -452,7 +452,7 @@ permissions:
     scratch: false
 
 # ---------------------------------------------------------------------------
-# Integrations — descriptive surface for the operator permissions summary.
+# Integrations — descriptive surface for the administrator permissions summary.
 # ---------------------------------------------------------------------------
 integrations:
   - id: "google_oauth_token"
