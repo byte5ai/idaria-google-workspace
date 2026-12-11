@@ -17,7 +17,7 @@ identity:
   kind: "integration"
   domain: "googleworkspace"
   name: "Google Workspace"
-  version: "0.6.0"                              # === package.json "version"
+  version: "0.7.0"                              # === package.json "version"
   # OM-28/OM-06 (#602 P4) — benefit-first, localized. The service-contract
   # detail the old one-paragraph description led with now lives in the store
   # detail page's collapsed "For developers" section and the setup guide.
@@ -39,7 +39,9 @@ identity:
 compat:
   # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is the first version on npm.
   # (Previous floor: >=1.78.0.)
-  core: ">=1.120.0 <2.0"
+  # 2.x: the kernel's glossary code names (byte5ai/idaria#2978, plugin-api 2.0.0).
+  # A 1.x kernel refuses this package; a 2.x kernel refuses a range that ends below 2.
+  core: ">=2.0.0 <3.0"
   node: ">=20"
 
 depends_on: []
