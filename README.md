@@ -129,10 +129,10 @@ together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
 A version built this way installs only on idaria v0.271.1 or later
-(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
+(`compat.core` `>=1.120.0`); check the target hosts before publishing to the idaria Hub.
 
 Install the built ZIP into idaria (admin → install plugin, or via the store).
-To publish it to the Hub:
+To publish it to the idaria Hub:
 
 ```bash
 HUB_PUBLISH_TOKEN=… npm run publish:hub out/idaria-integration-google-workspace-0.1.0.zip
