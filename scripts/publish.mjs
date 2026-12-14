@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * publish.mjs — publish a built plugin ZIP to an idaria Hub source.
+ * publish.mjs — publish a built plugin ZIP to the idaria Hub (or another plugin source given by HUB).
  *
  * Env:
  *   HUB                target base URL (default https://hub.idaria.ai)

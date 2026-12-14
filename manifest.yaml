@@ -37,8 +37,8 @@ identity:
     - "productivity"
 
 compat:
-  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is the first version on npm.
-  # (Previous floor: >=1.78.0.)
+  # Lower bound = exact @idaria/plugin-api devDependency 2.0.0 (ADR 0405 §8).
+  # (Previous floors: >=1.120.0, >=1.78.0.)
   # 2.x: the kernel's glossary code names (byte5ai/idaria#2978, plugin-api 2.0.0).
   # A 1.x kernel refuses this package; a 2.x kernel refuses a range that ends below 2.
   core: ">=2.0.0 <3.0"
