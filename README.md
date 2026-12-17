@@ -122,17 +122,17 @@ npm run build            # esbuild bundle to dist/index.js, tsc declaration emit
 ```
 
 `@idaria/plugin-api` comes from npm, pinned to an exact version in
-`devDependencies`; `npm ci` is the whole setup, no core checkout is needed. That
+`devDependencies`; `npm ci` is the whole setup, no kernel checkout is needed. That
 version equals the lower bound of `compat.core` in `manifest.yaml` (ADR 0405 in
 byte5ai/idaria): the packaging script fails if they differ, so raise both
 together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
-A version built this way installs only on idaria v0.271.1 or later
-(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
+A version built this way installs only on an idaria release of the kernel 2.x line
+(`compat.core` `>=2.0.0 <3.0`); check the target hosts before publishing to the idaria Hub.
 
-Install the built ZIP into idaria (admin → install plugin, or via the registry).
-To publish it to a Hub registry:
+Install the built ZIP into idaria (idaria Admin → install plugin, or via the store).
+To publish it to the idaria Hub:
 
 ```bash
 HUB_PUBLISH_TOKEN=… npm run publish:hub out/idaria-integration-google-workspace-0.1.0.zip

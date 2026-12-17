@@ -10,7 +10,7 @@
  *        - `googleworkspace.client` → GoogleWorkspaceClient
  *        - `googleworkspace.cache`  → ResponseCache (short-TTL read cache)
  *   5. contributes read-only tools for every enabled surface, and — only when
- *      the operator opts in via `enable_writes` — the calendar/gmail write tools.
+ *      the administrator opts in via `enable_writes` — the calendar/gmail write tools.
  *
  * Consumers reach the services via
  *   ctx.services.get<GoogleWorkspaceClient>('googleworkspace.client')
@@ -261,7 +261,7 @@ export async function activate(ctx: PluginContext): Promise<GoogleWorkspacePlugi
         // kernel's renderable "connection verified" signal (plugin-api 1.4.0);
         // the kernel stamps `checked_at`, so the card shows when the check
         // ran. On an older kernel this normalizes to clear() — harmless.
-        // German copy on purpose: the product's operator surface is
+        // German copy on purpose: the product's administrator surface is
         // German-first and status titles are plain strings, not locale maps.
         ctx.status.report({
           state: 'ok',

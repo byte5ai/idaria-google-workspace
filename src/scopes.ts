@@ -4,7 +4,7 @@
  * With domain-wide delegation the access token covers the *union* of the
  * scopes the service account is authorised for in the Admin console. We
  * request that same union at token-exchange time, derived from which surfaces
- * are enabled and whether writes are turned on. The operator must authorise
+ * are enabled and whether writes are turned on. The administrator must authorise
  * the EXACT scope strings produced here in the Admin console
  * (Security → API controls → Domain-wide delegation), so they are also printed
  * in the setup guide and logged at activation.
@@ -91,7 +91,7 @@ export function assembleScopes(
 }
 
 /**
- * Parse a comma- or space-separated operator override into a clean scope list.
+ * Parse a comma- or space-separated administrator override into a clean scope list.
  * Returns undefined when the input is empty, so the caller falls back to the
  * derived set.
  */
@@ -104,7 +104,7 @@ export function parseScopeOverride(raw: string | undefined): string[] | undefine
   return parts.length > 0 ? [...new Set(parts)].sort() : undefined;
 }
 
-/** Parse the operator's enabled-surfaces config into a validated list. */
+/** Parse the administrator's enabled-surfaces config into a validated list. */
 export function parseSurfaces(raw: string | undefined): Surface[] {
   if (!raw || !raw.trim()) return [...ALL_SURFACES];
   const wanted = raw
