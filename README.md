@@ -129,7 +129,7 @@ together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
 A version built this way installs only on an idaria release of the kernel 2.x line
-(`compat.core` `>=2.4.0 <3.0`); check the target hosts before publishing to the idaria Hub.
+(`compat.core` `>=2.6.0 <3.0`); check the target hosts before publishing to the idaria Hub.
 
 Install the built ZIP into idaria (idaria Admin → install plugin, or via the store).
 To publish it to the idaria Hub:
